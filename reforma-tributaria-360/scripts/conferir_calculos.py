@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Conferência aritmética: base × alíquota, com redução, diferimento e devolução opcionais.
 
-Fórmulas de IBS/CBS da NT 2025.002-RTC v1.61. Não determina tributo, enquadramento ou crédito.
+Fórmulas de IBS/CBS da NT 2025.002-RTC v1.62. Não determina tributo, enquadramento ou crédito.
 """
 import argparse, csv, json, re, sys
 from decimal import Decimal, localcontext, ROUND_HALF_UP, ROUND_HALF_EVEN, ROUND_DOWN

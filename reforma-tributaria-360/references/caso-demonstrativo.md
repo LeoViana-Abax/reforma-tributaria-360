@@ -9,7 +9,7 @@ Arquivos: [nota-1-coerente.xml](../assets/caso-demonstrativo/nota-1-coerente.xml
 ## Resposta no modo Rápido
 **Ainda não.** A CBS do item 2 está em R$ 52,00 e deveria ser R$ 20,80. A nota informa redução de 60% e alíquota efetiva de 4,16%, mas calculou o valor com 10,4%.
 
-**Por quê.** Com redução, o valor usa a alíquota efetiva: 500,00 × 4,16% = 20,80 (NT 2025.002-RTC v1.61). O total da nota acompanha o erro, então conferir só o total não o revela.
+**Por quê.** Com redução, o valor usa a alíquota efetiva: 500,00 × 4,16% = 20,80 (NT 2025.002-RTC v1.62). O total da nota acompanha o erro, então conferir só o total não o revela.
 
 **O que fazer agora**
 1. Escrituração: não classificar a nota; registrar a divergência do item 2.

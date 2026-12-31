@@ -10,7 +10,7 @@ Acrescentar `--xlsx /caminho/lote.xlsx` (exige openpyxl). Serve para qualquer ER
 - **Pendencias:** uma por linha, com valor na nota, esperado, indício de causa, o que fazer, quem começa e andamento.
 - **Fornecedores:** ordem para Compras. **Aliquotas:** as que vieram nas notas, por mês.
 
-**Alíquota:** a conta usa a da própria nota. Se ela difere da geral na data (2026 e 2027), a nota vira VERIFICAR, com efeito aproximado; não é erro certo, porque regime específico pode ter outra. Citar essas notas na resposta: podem ser a maior diferença do lote e não entram nas somas. Fora de 2026 e 2027, comparar com vigencias.md.
+**Alíquota:** a conta usa a da própria nota. Se ela difere da geral na data (2026 e 2027), a nota vira VERIFICAR, com efeito aproximado; não é erro certo, porque regime específico pode ter outra. Citar essas notas na resposta: podem ser a maior diferença do lote e não entram nas somas. Em compra governamental a partir de 01/03/2027, a comparação usa a distribuição por ente (vigencias.md). De 01/01 a 28/02/2027 a SEFAZ aceita também o conjunto de 2026: a ferramenta não acusa, mas a aba Aliquotas mostra; o comunicado orienta destacar a de 2027 (vigencias.md). Fora de 2026 e 2027, comparar com vigencias.md.
 **Problema achado fora da ferramenta:** em uma cópia da planilha, acrescentar a linha no fim da aba Pendencias com ID da nota, Problema, O que fazer e Andamento "a tratar". Só vira mensagem se o Fiscal preencher a orientação e liberar.
 
 Na resposta: quantas notas reter, os dois ou três problemas principais, quem age primeiro e o link da planilha. Listar notas no chat só se o usuário perguntar quais são ou se forem até dez; acima disso, apontar a aba Notas. "Com quem falo primeiro" é o Fiscal; a aba Fornecedores dá a ordem de Compras depois dele. A tela já traz as notas a reter e os fornecedores principais; não é preciso reler a planilha. Dizer que SEM DIVERGÊNCIA não é autorização para lançar nem prova de crédito, e que a diferença não é valor a recuperar. Compras só procura o fornecedor depois do Fiscal. Cancelamento só aparece se o XML do evento estiver no lote; sem o retorno da SEFAZ no arquivo, sai como "sem comprovante de registro". A planilha e o JSON têm fornecedor, CNPJ e chave: não enviar a sites externos.
@@ -24,7 +24,7 @@ Na resposta: quantas notas reter, os dois ou três problemas principais, quem ag
 - A skill não envia. Conferir destinatário, preencher [data], [nome] e [empresa], e depois mudar o Andamento para "com o fornecedor". Planilha feita antes da 3.6 também funciona, sem a coluna de orientação.
 
 ## O que é conferido
-- **Confere:** alíquota efetiva, diferimento, IBS e CBS por item, e totais de IBS/CBS, pela NT 2025.002-RTC v1.61, com tolerância de 0,01 por item.
+- **Confere:** alíquota efetiva, diferimento, IBS e CBS por item, e totais de IBS/CBS, pela NT 2025.002-RTC v1.62, com tolerância de 0,01 por item.
 - **Situações:** ARITMETICA_OK, ALERTA, DIVERGENTE, AUSENTE, NAO_COBERTO, SEM_VALORES, SEM_GRUPO_IBSCBS, ERRO_ESTRUTURA, ERRO_LEITURA, MODELO_NAO_SUPORTADO, DUPLICADO, EVENTO.
 - **NAO_COBERTO:** monofásico, ZFM/ALC, tributação regular e ajustes; conferir à parte.
 - **Crédito presumido:** só base x percentual declarados.

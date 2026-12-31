@@ -200,7 +200,7 @@ def gerar(docs, destino, hoje=None):
     linha[0] += 1; esc("Andamento das pendências", titulo=True); esc("Situação", "", "Linhas", cab=True)
     for a in ANDAMENTO: esc(a, "", f'=COUNTIF(Pendencias!$S$5:$S${max(5, 4 + len(pends))},A{linha[0]})')
     linha[0] += 1; esc("Limites", titulo=True)
-    for t in ("Confere só a aritmética de IBS e CBS de NF-e e NFC-e (NT 2025.002-RTC v1.61). Não confere NCM, ICMS, IPI, total geral da nota, assinatura nem se o código é o certo para a operação.",
+    for t in ("Confere só a aritmética de IBS e CBS de NF-e e NFC-e (NT 2025.002-RTC v1.62). Não confere NCM, ICMS, IPI, total geral da nota, assinatura nem se o código é o certo para a operação.",
               "Cancelamento só é percebido se o arquivo do evento estiver no lote. Confirmar a situação da nota na SEFAZ.",
               "Contém dados comerciais e de fornecedores: manter em local restrito."): aviso(t)
     if cortadas: aviso(f"ATENÇÃO: {cortadas} pendência(s) não couberam na aba; dividir o lote. As somas acima incluem todas.")

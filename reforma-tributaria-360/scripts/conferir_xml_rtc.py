@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confere, por item, a aritmética de IBS e CBS de NF-e/NFC-e (modelos 55 e 65).
 
-Fórmulas da NT 2025.002-RTC v1.61. Não confirma enquadramento, direito a crédito, autorização ou XSD.
+Fórmulas da NT 2025.002-RTC v1.62. Não confirma enquadramento, direito a crédito, autorização ou XSD.
 A tela mostra só o resumo, com problemas iguais agrupados; o detalhe por item vai para --out.
 Não cobre monofásico, ZFM/ALC, tributação regular nem ajustes: esses itens saem como NAO_COBERTO.
 """
@@ -18,6 +18,8 @@ TOL = D("0.01")
 MAX_NOTAS, MAX_BYTES = 5000, 1024 ** 3  # lote mensal; um XML por vez na memória
 CANCELA = {"110111", "110112"}
 # Alíquotas gerais (CBS, IBS UF, IBS município) por data de emissão. Mesma fonte e data de references/vigencias.md: atualizar junto.
+# Até 28/02/2027 a SEFAZ aceita também o conjunto de 2026 (NT 2025.002 v1.62, observação 1).
+ACEITA_2026_ATE = "2027-02-28"
 GERAIS = (("2026-01-01", "2026-12-31", ("0.9", "0.1", "0")), ("2027-01-01", "2027-12-31", ("10.4", "0.05", "0.05")))
 BASICOS = {"vBC", "gIBSUF", "gIBSMun", "vIBS", "gCBS"}
 GRUPOS = (("IBS_UF", "gIBSUF", "pIBSUF", "vIBSUF", "vRedBCIBS"),
@@ -146,12 +148,17 @@ def longo(p):
     r = str(p.resolve())
     return Path("\\\\?\\" + r) if sys.platform == "win32" and not r.startswith("\\\\") else p
 
-def fora_da_geral(emissao, itens):
+def fora_da_geral(emissao, itens, ente=None):
     """Alíquota destacada diferente da geral na data. É aviso: regime específico pode ter outra. Fora do período conhecido, não avalia."""
     geral = next((g for a, b, g in GERAIS if a <= emissao <= b), None)
     if not geral: return None
+    if ente:  # compra governamental: regras UB18-20, UB37-20 e UB56-20 da NT; antes de 01/03/2027 não avalia
+        geral = {"1": ("10.5", "0", "0"), "2": ("10.4", "0.1", "0"), "3": ("10.4", "0.1", "0"), "4": ("10.4", "0", "0.1")}.get(ente) if "2027-03-01" <= emissao <= "2027-12-31" else None
+        if not geral: return None
     achou, efeito = {}, D(0)
+    antiga = GERAIS[0][2] if "2027-01-01" <= emissao <= ACEITA_2026_ATE else None
     for i in itens:
+        if antiga and all(x is None or D(x) == D(g) for x, g in zip(i.get("aliquotas") or (), antiga)): continue
         vals = {c["campo"]: c["xml"] for c in i["conferencias"]}
         for nome_t, campo, x, g in zip(("CBS", "IBS estadual", "IBS municipal"), ("vCBS", "vIBSUF", "vIBSMun"), i.get("aliquotas") or (), geral):
             if x is None or D(x) == D(g): continue
@@ -213,7 +220,7 @@ def conferir(data, ident):
     return {"id": ident, "nNF": inf.findtext("n:ide/n:nNF", namespaces=NS), "tpAmb": inf.findtext("n:ide/n:tpAmb", namespaces=NS),
             "chave": (inf.get("Id") or "").removeprefix("NFe") or None, "serie": inf.findtext("n:ide/n:serie", namespaces=NS), "finNFe": inf.findtext("n:ide/n:finNFe", namespaces=NS),
             "fornecedor": inf.findtext("n:emit/n:xNome", namespaces=NS), "doc_fornecedor": doc(inf, "emit"), "doc_destinatario": doc(inf, "dest"),
-            "emissao": emissao, "ficticio": bool(re.search(rb"<!--(?:(?!-->).)*(fict[i\xc3]|exemplo)", data, re.I | re.S)), "aliquota_geral": fora_da_geral(emissao, itens), "protocolo_cStat": None if prot is None else prot.text, "status": next((o for o in ordem if o in st), "SEM_ITENS"),
+            "emissao": emissao, "ficticio": bool(re.search(rb"<!--(?:(?!-->).)*(fict[i\xc3]|exemplo)", data, re.I | re.S)), "aliquota_geral": fora_da_geral(emissao, itens, inf.findtext("n:ide/n:gCompraGov/n:tpEnteGov", namespaces=NS)), "protocolo_cStat": None if prot is None else prot.text, "status": next((o for o in ordem if o in st), "SEM_ITENS"),
             "itens": itens, "totais": totais}
 
 def resumir(docs, max_grupos=20, max_exemplos=3, hoje=None):
@@ -304,7 +311,7 @@ def main():
         print("Falha na leitura das entradas:", e, file=sys.stderr); return 2
     if not docs: print("Nenhum XML encontrado.", file=sys.stderr); return 2
     cruzar(docs)
-    rel = {"base": "NT 2025.002-RTC v1.61; conferir se há versão posterior",
+    rel = {"base": "NT 2025.002-RTC v1.62; conferir se há versão posterior",
            "limite": "Conferência aritmética. ARITMETICA_OK não confirma cClassTrib, alíquota vigente, crédito, XSD ou autorização.",
            "documentos": docs}
     with a.out.open("x", encoding="utf-8") as f: json.dump(rel, f, ensure_ascii=False, indent=2)

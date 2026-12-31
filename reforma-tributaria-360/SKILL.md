@@ -4,7 +4,7 @@ license: Apache-2.0
 description: "Reforma Tributária 360°. Responde dúvidas, confere XML e orienta a transição para IBS, CBS e Imposto Seletivo no Brasil, com fonte oficial. Usar para incidência, classificação NCM/CST/cClassTrib, créditos, vigência e alíquotas, NF-e/CT-e/NFS-e, entrada e saída de notas, simulação de preço, saneamento de cadastro e parametrização de qualquer ERP, com guias para TOTVS Protheus (inclui Configurador de Tributos/FISA170, TES e Importador XML), TOTVS RM, SAP ECC, S/4HANA e Business One. Por padrão entrega resposta curta e acionável; gera parecer, planilha ou pacote completo com PDFs, Excel e PNGs somente quando pedido. Distingue fato, hipótese e pendência."
 ---
 
-# Reforma Tributária 360° | v3.8 (beta)
+# Reforma Tributária 360° | v3.9 (beta)
 
 ## Princípios
 - Separar fato observado, norma vigente, hipótese e pendência. Nunca presumir benefício, alíquota, crédito, ganho ou configuração instalada. Dado ausente é lacuna, não zero.
@@ -38,7 +38,7 @@ Papel (emite ou recebe), data da operação, regime das partes, destinação da 
 - Dados pessoais e comerciais não vão a buscas nem a sites externos.
 
 ## 4. Calcular
-Conta simples: alíquota efetiva = alíquota × (1 − redução), percentual com 4 casas; valor = base × alíquota efetiva − diferimento − devolução. Mostrar os passos. Diferimento = base × alíquota efetiva × % diferido. Não usar a conta simples com compra governamental, redução de base, monofásico, ZFM/ALC ou tributação regular. XML, vários itens ou lote: usar os scripts, com saída temporária não entregue. O que não estiver coberto deve ser dito, não aproximado. Não confundir preço, total da nota, pagamento, custo, crédito e caixa. Cenários comparados mantêm quantidade e política de preço.
+Conta simples: alíquota efetiva = alíquota × (1 − redução), percentual com 4 casas; valor = base × alíquota efetiva − diferimento − devolução. Mostrar os passos. Diferimento = base × alíquota efetiva × % diferido. Compra governamental em 2027: ver o redutor e o campo de cada alíquota em vigencias.md. Não usar a conta simples com redução de base, monofásico, ZFM/ALC ou tributação regular. XML, vários itens ou lote: usar os scripts, com saída temporária não entregue. O que não estiver coberto deve ser dito, não aproximado. Não confundir preço, total da nota, pagamento, custo, crédito e caixa. Cenários comparados mantêm quantidade e política de preço.
 
 ## 5. Recomendar
 Cada ação com responsável; mudança de sistema, também com teste e como desfazer. Homologação antes de produção. Não alterar tabela diretamente nem editar XML autorizado; divergência de entrada vira exceção com dono.

@@ -1,4 +1,11 @@
 # Histórico
+## 3.9 beta (31/12/2026)
+Conferência das fontes na véspera de 2027:
+- Alíquotas de 2027 confirmadas em ato oficial (Ato Conjunto RFB/CGIBS nº 29): CBS 10,4% e IBS 0,1% deixam de ser premissa para a cobrança de março. Entram o redutor de 39,7% das compras públicas e o aviso de alíquotas próprias em regimes específicos.
+- Nota técnica 2025.002 v1.62: até 28/02/2027 a SEFAZ aceita as alíquotas de 2026 ou de 2027. O conferidor deixa de acusar as de 2026 nesse período.
+- Compra governamental: o conferidor deixa de acusar como erro a alíquota que muda de campo conforme o comprador (União, estado ou município).
+- Programa de Conformidade até 28/02/2027 (Ato nº 28); datas, CNPJ de pessoa física e saldo do período de teste (Ato nº 30); Simples Nacional em janeiro e fevereiro (Resolução CGSN nº 200); documentos adiados para março (Ato nº 27).
+- Tabela de cClassTrib da SVRS: de 173 para 182 códigos; três códigos existentes mudaram de modelo permitido.
 ## 3.8 beta (25/12/2026)
 - Aviso de validade: se a conferência das fontes tiver mais de 30 dias, a skill diz isso e reabre a fonte. O conferidor de XML avisa o mesmo sobre a cópia da tabela de cClassTrib.
 - Relato de erro: a skill monta um texto pronto, sem dados reais, para a pessoa publicar no repositório oficial.

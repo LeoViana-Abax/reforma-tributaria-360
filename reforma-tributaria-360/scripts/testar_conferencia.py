@@ -136,6 +136,19 @@ class Lote(unittest.TestCase):
         self.assertIsNone(conferir(nota(OK_, 1), "N")["aliquota_geral"])
         self.assertIsNone(conferir(nota(OK_, 1, "1", "U", "100", "1", ("2027-03-15", "2030-03-15")), "N")["aliquota_geral"])
         a = self.rodar({"a.xml": antes(1)}); self.assertEqual(self.decisoes(a), {"a.xml": "VERIFICAR"}); self.assertIn("114,00", a["Pendencias"][4][16])
+    def test_transicao_aceita_aliquota_de_2026(self):
+        def al(data, *t): return conferir(nota(OK_, 1, "1", "U", "100", "1", ("2027-03-15", data), *t), "N")["aliquota_geral"]
+        velha = (("<pCBS>10.4000<", "<pCBS>0.9000<"), ("<pIBSUF>0.0500<", "<pIBSUF>0.1000<"), ("<pIBSMun>0.0500<", "<pIBSMun>0.0000<"))
+        self.assertIsNone(al("2027-01-01", *velha)); self.assertIsNone(al("2027-02-28", *velha)); self.assertIsNone(al("2027-01-15"))
+        self.assertIn("CBS 0,9% (geral 10,4%)", al("2027-03-01", *velha)["texto"])
+        # conjunto misturado não é nem o de 2026 nem o de 2027
+        self.assertIn("CBS 0,9%", al("2027-01-15", velha[0])["texto"])
+    def test_compra_governamental_muda_a_aliquota_de_campo(self):
+        from conferir_xml_rtc import fora_da_geral
+        f = lambda ente, *a, d="2027-04-10": fora_da_geral(d, [{"conferencias": [], "aliquotas": a}], ente)
+        for ente, a in (("1", ("10.5", "0", "0")), ("2", ("10.4", "0.1", "0")), ("3", ("10.4", "0.1", "0")), ("4", ("10.4", "0", "0.1"))): self.assertIsNone(f(ente, *a))
+        self.assertIn("IBS estadual 0,05% (geral 0%)", f("4", "10.4", "0.05", "0.05")["texto"])
+        self.assertIsNone(f("1", "10.4", "0", "0", d="2027-01-10"))
     def test_tela_lista_codigos_e_ficticio(self):
         r = resumir([conferir(ler(OK_), "N")]); self.assertIn("200034 (1)", r); self.assertIn("fictício ou de exemplo", r)
         self.assertNotIn("fictício ou de exemplo", resumir([conferir(re.sub(rb"<!--.*?-->", b"", ler(OK_), flags=re.S), "N")]))
