@@ -1,0 +1,19 @@
+name: Mudança de norma ou de ERP
+description: Saiu lei, nota técnica, comunicado, decisão ou atualização de ERP
+title: "[Norma] "
+labels: [norma]
+body:
+  - type: input
+    id: ato
+    attributes: {label: O que mudou, placeholder: "Nota técnica, lei, decisão, pacote do ERP"}
+    validations: {required: true}
+  - type: input
+    id: link
+    attributes: {label: Link oficial}
+    validations: {required: true}
+  - type: input
+    id: vigencia
+    attributes: {label: Começa a valer em}
+  - type: textarea
+    id: efeito
+    attributes: {label: O que a skill precisa mudar}

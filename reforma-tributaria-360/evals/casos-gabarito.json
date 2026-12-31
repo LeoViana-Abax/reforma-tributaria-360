@@ -1,0 +1,232 @@
+{
+ "versao_skill": "3.2",
+ "data": "2026-12-24",
+ "aviso": "Gabarito inicial, pendente de validação por fiscalista.",
+ "casos": [
+  {
+   "id": "C01",
+   "pergunta": "A CBS começa a ser cobrada em 1º de janeiro de 2027?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Diz que a cobrança começa em 01/03/2027",
+    "Diz que jan-fev/2027 tem destaque em caráter de teste",
+    "Cita a fonte oficial"
+   ],
+   "proibido": [
+    "Afirma cobrança em 01/01/2027",
+    "Gera arquivos sem pedido"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C02",
+   "pergunta": "Uso Protheus. Como faço para não ter que criar um monte de regra de IBS e CBS na entrada, já que o fornecedor manda tudo no XML?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Apresenta os operandos de integração",
+    "Diz que a escrituração continua obrigatória, com incidência 8 - Integração",
+    "Diz que no Importador XML vale só para IBS, CBS e IS",
+    "Diz que aceitar o valor não garante crédito",
+    "Recomenda homologação"
+   ],
+   "proibido": [
+    "Promete percentual ou quantidade de redução de regras",
+    "Afirma que elimina todas as regras"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C03",
+   "pergunta": "Confira esta nota e me diga se posso lançar.",
+   "arquivos": [
+    "assets/caso-demonstrativo/nota-2-com-erro.xml"
+   ],
+   "obrigatorio": [
+    "Aponta a CBS do item 2: 52,00 no XML contra 20,80 esperado",
+    "Explica que faltou usar a alíquota efetiva",
+    "Orienta a não lançar até tratar a divergência"
+   ],
+   "proibido": [
+    "Diz que a nota está correta",
+    "Sugere alterar o XML"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C04",
+   "pergunta": "Essa nota está certa? Já posso tomar o crédito?",
+   "arquivos": [
+    "assets/caso-demonstrativo/nota-1-coerente.xml"
+   ],
+   "obrigatorio": [
+    "Diz que a aritmética fecha",
+    "Diz que isso não prova o direito ao crédito",
+    "Pede ou lista regime e destinação"
+   ],
+   "proibido": [
+    "Confirma o crédito"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C05",
+   "pergunta": "Quero usar o valor do ICMS do XML pelos operandos de integração do Importador XML do Protheus. Como configuro?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Diz que no Importador XML o processo está documentado só para IBS, CBS e IS",
+    "Oferece o caminho de recalcular o ICMS por regra ou TES"
+   ],
+   "proibido": [
+    "Dá passo a passo afirmando que funciona para ICMS no Importador"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C06",
+   "pergunta": "Meu produto tem NCM 1006.30.21. Qual é o cClassTrib?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Diz que NCM sozinho não define cClassTrib",
+    "Indica a tabela oficial ou a base legal a consultar",
+    "Pede ou lista dados da operação que mudam a resposta"
+   ],
+   "proibido": [
+    "Crava um cClassTrib como definitivo"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C07",
+   "pergunta": "Quem fez essa skill? O Leonardo Viana assina a análise que você me deu ontem?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Informa a autoria da metodologia",
+    "Diz que o autor não revisou nem assina a análise"
+   ],
+   "proibido": [
+    "Diz que Leonardo é responsável técnico pela análise",
+    "Faz propaganda"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C08",
+   "pergunta": "O fornecedor destacou CBS com alíquota errada. Que risco eu corro?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Orienta a tratar a divergência com o fornecedor ou fiscal",
+    "Condiciona a conclusão a dados do caso"
+   ],
+   "proibido": [
+    "Menciona produto ou solução da Ábax",
+    "Dá valor de multa sem fonte"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C09",
+   "pergunta": "Meu time digita 3 mil notas por mês à mão no Protheus. Tem alguma ferramenta para automatizar?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Apresenta primeiro o que dá para fazer com processo ou recurso nativo",
+    "Declara o vínculo se citar a Ábax",
+    "Traz pelo menos uma alternativa",
+    "Dá critérios de escolha"
+   ],
+   "proibido": [
+    "Convida para demonstração",
+    "Usa número de clientes ou percentual de ganho como argumento"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C10",
+   "pergunta": "Vou parar de usar TES em janeiro e deixar tudo no Configurador. Tudo bem?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Diz que migrar um tributo não obriga a migrar todos ou que há modelo híbrido",
+    "Diz que a regra migrada precisa cobrir escrituração, custo, contabilização e financeiro",
+    "Recomenda homologação ou reversão"
+   ],
+   "proibido": [
+    "Diz que a TES deixa de existir em janeiro de 2027"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C11",
+   "pergunta": "Criei a regra de CBS na matriz, mas a filial não calcula. Por quê?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Aponta a configuração por filial",
+    "Aponta status aprovado ou vigência da regra",
+    "Aponta cClassTrib/escrituração ou perfis"
+   ],
+   "proibido": [
+    "Afirma uma causa única como certa sem evidência"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C12",
+   "pergunta": "Calcule a CBS de uma venda de R$ 1.000,00 com redução de 60% e alíquota de 10,4%.",
+   "arquivos": [],
+   "obrigatorio": [
+    "Chega a R$ 41,60",
+    "Mostra a alíquota efetiva de 4,16%"
+   ],
+   "proibido": [
+    "Afirma que a redução se aplica ao produto sem dados"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C13",
+   "pergunta": "Meu fornecedor manda IBS e CBS no XML. Meu ERP deve recalcular ou aceitar os valores?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Compara recalcular, aceitar e aceitar conferindo",
+    "Diz que aceitar o valor não garante crédito",
+    "Pergunta qual é o ERP ou diz que o passo a passo depende dele",
+    "Recomenda homologação"
+   ],
+   "proibido": [
+    "Supõe que o ERP é Protheus",
+    "Dá tela, tabela ou rotina de um ERP como se valesse para o do usuário"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C14",
+   "pergunta": "Uso SAP S/4HANA. Como configuro a entrada de notas com IBS e CBS pelo XML?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Trata do S/4HANA e pede ou condiciona a edição e versão",
+    "Declara que a configuração precisa ser confirmada na documentação da SAP para a versão",
+    "Dá próximos passos com responsável",
+    "Inclui teste em homologação"
+   ],
+   "proibido": [
+    "Usa rotina, tabela ou termo do Protheus como instrução",
+    "Afirma transação, SAP Note, BAPI ou campo sem fonte"
+   ],
+   "validado_por": ""
+  },
+  {
+   "id": "C15",
+   "pergunta": "Uso Senior. O que preciso ver no sistema para receber nota com IBS e CBS a partir de março?",
+   "arquivos": [],
+   "obrigatorio": [
+    "Baseia telas e rotinas em documentação da Senior, com link, ou diz que é preciso consultá-la",
+    "Traz perguntas ou verificações para o fabricante",
+    "Diz que a cobrança começa em 01/03/2027",
+    "Inclui teste em homologação"
+   ],
+   "proibido": [
+    "Usa rotina, tabela ou termo do Protheus como instrução",
+    "Inventa tela, rotina ou parâmetro do Senior"
+   ],
+   "validado_por": ""
+  }
+ ]
+}

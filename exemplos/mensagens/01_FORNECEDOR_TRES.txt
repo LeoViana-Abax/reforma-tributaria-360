@@ -1,0 +1,26 @@
+﻿Para: FORNECEDOR TRES (33333333000191)
+Assunto: Conferência de IBS e CBS: notas 12, 13, 10
+
+Olá,
+
+Na conferência do recebimento, encontramos pontos de IBS e CBS a esclarecer em 3 notas.
+
+Nota 12, emitida em 15/03/2027
+Chave: 00000000000000000000000000000000000000000124
+- Item 3 (PRODUTO C): valor da CBS informado: R$ 83,20; pelos dados da própria nota, seria R$ 0,00 (o valor parece calculado sem descontar o diferimento que a própria nota informa).
+
+Nota 13, emitida em 15/03/2027
+Chave: 00000000000000000000000000000000000000000132
+- No total da nota, o valor da CBS é R$ 120,00, mas a soma dos itens é R$ 124,80 (campo gCBS/vCBS).
+
+Nota 10, emitida em 15/03/2027
+Chave: 00000000000000000000000000000000000000000108
+- Itens 1, 2 e 3: não localizamos os campos de IBS e CBS. Podem confirmar se há dispensa do destaque e o motivo?
+
+Podem verificar e nos responder até [data]? Se concordarem que há correção a fazer, informem qual será o procedimento e enviem o novo XML, se houver. Se entenderem que o valor está correto, pedimos a explicação do cálculo ou o fundamento.
+
+Até a resposta, essas notas ficam pendentes no nosso recebimento.
+
+Obrigado,
+[nome]
+[empresa e telefone]

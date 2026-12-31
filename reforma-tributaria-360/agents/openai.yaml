@@ -1,0 +1,14 @@
+interface:
+  display_name: Reforma Tributária 360°
+  short_description: Diagnóstico fiscal, ERP, operação e decisões 360°
+  default_prompt: Use $reforma-tributaria-360 para responder minha dúvida ou conferir
+    meu XML de IBS e CBS, de forma curta, com fonte e próximo passo.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

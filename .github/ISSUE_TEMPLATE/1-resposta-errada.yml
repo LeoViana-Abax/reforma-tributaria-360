@@ -1,0 +1,37 @@
+name: Resposta errada
+description: A skill respondeu algo errado, incompleto ou desatualizado
+title: "[Erro] "
+labels: [erro]
+body:
+  - type: checkboxes
+    id: dados
+    attributes:
+      label: Dados
+      options:
+        - label: Não há XML real, CNPJ, chave, nome de empresa ou valores de notas neste relato
+          required: true
+  - type: textarea
+    id: pergunta
+    attributes: {label: O que você perguntou}
+    validations: {required: true}
+  - type: textarea
+    id: resposta
+    attributes: {label: O que a skill respondeu, description: Cole só o trecho com problema}
+    validations: {required: true}
+  - type: textarea
+    id: certo
+    attributes: {label: O que seria o certo e qual é a fonte, description: "Link da norma, nota técnica ou documentação. Se não souber, diga."}
+    validations: {required: true}
+  - type: input
+    id: versao
+    attributes: {label: Versão da skill, placeholder: "3.8"}
+    validations: {required: true}
+  - type: input
+    id: erp
+    attributes: {label: ERP e versão, description: Se fizer diferença}
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto
+      options: [Levaria a uma decisão fiscal errada, Resposta incompleta ou confusa, Script ou planilha com falha, Outro]
+    validations: {required: true}

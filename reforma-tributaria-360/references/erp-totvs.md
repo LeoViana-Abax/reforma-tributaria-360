@@ -1,0 +1,31 @@
+# TOTVS: diagnóstico funcional e técnico
+Método comum a qualquer ERP: [erp.md](erp.md).
+
+Avaliar cada ambiente separadamente. Toda indicação de rotina/tabela/API/patch/template é hipótese de investigação até confirmar release, módulo, configuração e documentação oficial da TOTVS. Não aplicar SQL de escrita ou alteração em PRD. Obter evidência em HML, respeitando acesso e LGPD.
+
+## Protheus
+Entrada por XML: [protheus-entrada.md](protheus-entrada.md). Configurador e TES: [protheus-configurador-tributos.md](protheus-configurador-tributos.md). Saída: [protheus-saida.md](protheus-saida.md). O roteiro abaixo serve para investigar ambiente e causa.
+
+1. Identificar release, build, LIB, dicionário/data base, RPO e pacote fiscal, módulos (Compras, Estoque, Fiscal, Financeiro, Contábil, TSS, TMS etc.), filial, multiempresa e customizações.
+2. Mapear entrada/saída, vínculo pedido/OC e itens (unidade, conversão, preço, desconto, frete), fornecedor/cliente, produto/serviço, natureza financeira e fiscal, tipo de operação, CFOP, classificação, cadastros fiscais; verificar integração de XML/payload e rotina padrão de recebimento/registro utilizada (ex.: MATA103, somente se confirmada no cenário).
+3. Localizar regras do motor de cálculo legado/TES e Configurador de Tributos (FISA170/CFGTRIB conforme versão); distinguir cálculo, escrituração, contabilização, retenção e financeiro. Verificar coexistência, ordem de precedência, regra de base cruzada, vigência, perfil/grupo/filial, importação/tabela atual de cClassTrib, exceções e pré-requisitos do release. Não deduzir que TES deve receber novos tributos ou que pode ser removida para toda operação.
+4. Determinar contrato da integração: valores fiscais do XML são importados, recalculados ou comparados? Há sobrescrita de natureza/TES/código? Quais campos estão persistidos por item e total? Confirmar documentação para APIs, rotinas automáticas, pontos de entrada ou customizações reais. Não inventar nomes de campos/tabelas. Em cenário Z/customizado solicitar código/contrato autorizado e evidência de execução.
+5. Conferir resultado após registro: consulta/doc de entrada/saída, detalhamento de tributos, livros/obrigações, financeiro, estoque e contabilização, relatório padrão aplicável. Reconciliar item e total com XML/regra. Em retorno ok sem documento, checar transação, filial, rollback/commit, logs aplicação/integração, campos obrigatórios e permissões (sem mutação direta).
+6. Entregar matriz por cenário: XML XPath, regra de origem, destinação ERP confirmada, cálculo esperado, precedência, pré-requisito/configuração, risco, teste e responsável. Testar HML com e sem regras legadas e novo motor quando cenário suportado.
+
+## RM
+1. Registrar versão/build/patch, módulos (Backoffice/Gestão de Estoque, Compras e Faturamento, Fiscal, Financeiro, Contábil), coligada/filial, parametrizações e customizações.
+2. Identificar tipo de movimento e natureza fiscal, classificação do produto/serviço, regime e local do estabelecimento, pedido/contrato, parceiro, impostos/ret. e parâmetros do movimento. Conferir vigência e datas em cada regra (emissão, entrada, competência).
+3. Confirmar documentação do motor fiscal e configuração RTC para a versão, importação de tabelas, vínculo movimento–tributo, fórmulas e base, contabilização e financeiro. Diferenciar configuração por coligada, filial, operação, UF/município, natureza e tipo de movimento.
+4. Identificar interface efetiva (DataServer, webservice/processo, SOAP/REST, integração de terceiros ou rotina padrão). Obter contrato/metadata oficial para a versão, requisição e resposta sanitizadas, correlação, logs de processo, erro, commit/transação. Um código de sucesso pode indicar execução técnica, não inclusão do movimento.
+5. Validar persistência por consulta autorizada de leitura/relatório e interface; procurar documento na coligada/filial e movimento corretos. Se produto registra e serviço não, comparar exclusivamente diferença de movimento, natureza, CFOP/local, vigência, data emissão/competência, regra fiscal, cadastro serviço e parâmetros; não declarar causa sem teste.
+6. Teste discriminante: manter empresa/item/valores iguais e alterar uma dimensão (data, natureza, movimento, origem/destino, versão da API) em HML. Observar resultado e logs. Confirmar erros/rollback, lançamento, tributos, estoque quando aplicável, financeiro e contabilização.
+
+## Resposta ERP deve conter
+- Evidência do ambiente e fonte do fabricante com versão. Se acesso restrito, pedir ao cliente exportação/print/documentação, não contornar login.
+- “Onde o fiscal configura”, “onde o escriturador confere”, “onde o desenvolvedor integra”, “como testar”, e “como desfazer”.
+- Não sugerir nomes de parâmetros, tabelas, rotinas ou consultas específicos sem documentação/evidência. Se escrever SELECT, usar apenas esquema confirmado, parâmetros e leitura, sem segredos/PII; oferecer consulta de alto nível se não conhecido.
+
+## Matriz 2.0 — saída e entrada, cadastro e impacto
+Protheus: para saída mapear pedido → cadastro produto/cliente (NCM/NBM conforme semântica), regra/TES/CFGTRIB → cálculo → documento/TSS → fiscal/financeiro; para entrada, pedido/recebimento + fornecedor/item/fator de conversão → regra de compra/vigência → registro via rotina confirmada → tributos por item → financeiro/estoque. Verificar se cClassTrib vem da regra de escrituração e cálculo, não presumir campo fixo em produto. Ver referências de CFGTRIB em fontes-oficiais.md; cenário híbrido não é regra universal. Testar entrada e saída isoladamente, divergência de NCM e caso de fornecedor diferente; validar preço, tributos legados e RTC, não duplicar motores; examinar tela de documento/tributos somente se release validado.
+RM: saída por tipo de movimento/natureza, cadastro produto/serviço/cliente, regra e integração fiscal; entrada por fornecedor, pedido e natureza/tipo de movimento, vigência (emissão/competência), serviço de tributação e regra confirmados, movimento/tributos persistidos. Referências oficiais de Tabela CST/cClassTrib e Serviço de Tributação a partir do release documentado em fontes-oficiais.md; não afirmar uma rotina para versão não informada. Testar item serviço e produto, data, coligada e movimento; comparar inscrição/município e classificação com regra. Extrair evidência da interface suportada.

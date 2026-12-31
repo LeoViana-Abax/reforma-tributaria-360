@@ -1,0 +1,6 @@
+lxml
+Pillow
+PyMuPDF
+matplotlib
+python-docx
+openpyxl

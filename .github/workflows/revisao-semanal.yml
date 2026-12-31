@@ -1,0 +1,20 @@
+name: revisao-semanal
+on:
+  schedule:
+    - cron: "0 11 * * 1" # segunda-feira, 8h em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  abrir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir a Issue da semana
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create revisao --description "Revisão semanal das fontes" --force
+          gh issue create --title "Revisão semanal de $(TZ=America/Sao_Paulo date +%d/%m/%Y)" --label revisao --body-file docs/revisao-semanal.md

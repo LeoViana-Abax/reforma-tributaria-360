@@ -1,0 +1,19 @@
+﻿Para: FORNECEDOR UM (11111111000191)
+Assunto: Conferência de IBS e CBS: nota 2
+
+Olá,
+
+Na conferência do recebimento, encontramos um ponto de IBS e CBS a esclarecer na nota 2.
+
+Nota 2, emitida em 15/03/2027
+Chave: 00000000000000000000000000000000000000000027
+- Item 2 (PRODUTO B): valor da CBS informado: R$ 52,00; pelos dados da própria nota, seria R$ 20,80 (o valor parece calculado sem a redução de alíquota que a própria nota informa).
+- Orientação do nosso Fiscal: A redução do item 2 está correta; falta aplicá-la no valor da CBS.
+
+Podem verificar e nos responder até [data]? Se concordarem que há correção a fazer, informem qual será o procedimento e enviem o novo XML, se houver.
+
+Até a resposta, a nota fica pendente no nosso recebimento.
+
+Obrigado,
+[nome]
+[empresa e telefone]

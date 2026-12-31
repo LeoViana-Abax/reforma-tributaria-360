@@ -1,0 +1,24 @@
+name: versao
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  rascunho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r reforma-tributaria-360/scripts/requirements.txt
+      - name: Suítes da skill
+        working-directory: reforma-tributaria-360/scripts
+        run: for t in conferencia ferramentas saneamento entrega_v3; do python testar_$t.py || exit 1; done
+      - run: python ferramentas/gerar_zip.py saida --tag "$GITHUB_REF_NAME"
+      - name: Abrir a versão como rascunho
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" saida/*.zip --draft --verify-tag --title "$GITHUB_REF_NAME" --notes "Ver reforma-tributaria-360/CHANGELOG.md"

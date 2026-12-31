@@ -1,0 +1,34 @@
+{
+  "contexto": "Exemplo didático fictício • nota de equipamento industrial • sem dados de ERP ou enquadramento confirmados",
+  "rodape": "E01 • Demonstração de formato, não conclusão fiscal. Validar fonte, regime, vigência e regras antes da liberação.",
+  "infografico": {
+    "titulo": "Uma compra industrial, três decisões antes do registro",
+    "destaques": [
+      {"status":"OBSERVADO","valor":"XML recebido","explicacao":"Documento de demonstração disponível para leitura."},
+      {"status":"PENDENTE","valor":"Regime e cadastro","explicacao":"Enquadramento, pedido e regra interna ainda não confrontados."},
+      {"status":"CONDICIONAL","valor":"Crédito a validar","explicacao":"Não presumir apropriação pelo simples destaque de tributo."}
+    ],
+    "acoes":["Compras: conferir pedido e política de preço.","Fiscal: validar classificação, vigência e crédito.","TI: comprovar registro e conciliação em homologação."]
+  },
+  "fluxo": {
+    "titulo": "Quem faz o quê, da chegada da nota ao registro",
+    "areas": ["Fornecedor", "Compras", "Recebimento", "Fiscal", "TI e ERP"],
+    "etapas": [
+      {"area": "Fornecedor", "coluna": 1, "texto": "Emite a nota e envia o XML.", "depois_de": []},
+      {"area": "Recebimento", "coluna": 2, "texto": "Confere mercadoria, pedido e XML.", "depois_de": [1]},
+      {"area": "Fiscal", "coluna": 3, "texto": "Valida cadastro, tributos e condição de crédito.", "status": "PENDENTE", "depois_de": [2]},
+      {"area": "Compras", "coluna": 4, "texto": "Se houver divergência, fala com o fornecedor.", "status": "CONDICIONAL", "depois_de": [3]},
+      {"area": "TI e ERP", "coluna": 4, "texto": "Comprova em homologação valores e vínculos.", "depois_de": [3]},
+      {"area": "Recebimento", "coluna": 5, "texto": "Registra a nota liberada pelo Fiscal.", "depois_de": [4, 5]}
+    ],
+    "trava": "sem a validação do Fiscal, a nota não segue para registro."
+  },
+  "mapa":{
+    "titulo":"Rastrear a decisão, da evidência ao teste de aceite",
+    "linhas":[
+      {"id":"D01","status":"PENDENTE","evidencia":"E01: NCM e cClassTrib do item; falta ficha técnica.","regra":"Classificação depende do bem e da operação. Validar vigência.","impacto":"Cadastro + fiscal: impedir regra automática indevida.","controle":"T01: cruzar ficha/cadastro/regra; obter aceite fiscal."},
+      {"id":"D02","status":"CONDICIONAL","evidencia":"E01: total e tributos; pedido não fornecido.","regra":"Distinguir preço comercial, tributos e valor a pagar.","impacto":"Compras + financeiro: evitar divergência no pagamento.","controle":"T02: reconciliar pedido, XML, lançamento e título."},
+      {"id":"D03","status":"PENDENTE","evidencia":"E01: destaque fiscal; regime/destinação ausentes.","regra":"Crédito depende do enquadramento e condições legais.","impacto":"Contabilidade: custo e crédito não são equivalentes.","controle":"T03: comprovar direito e conciliação; não presumir crédito."}
+    ]
+  }
+}

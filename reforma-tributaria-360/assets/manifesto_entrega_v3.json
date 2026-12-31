@@ -1,0 +1,30 @@
+{
+  "modo": "COMPLETO",
+  "xml_autorizado": false,
+  "arquivos": {
+    "chat_fonte": "analise_chat.md",
+    "chat_pdf": "01_Analise_Completa_Chat.pdf",
+    "executivo_pdf": "02_Relatorio_Executivo.pdf",
+    "tecnico_pdf": "03_Estudo_Tecnico.pdf",
+    "tecnico_docx": "04_Estudo_Tecnico.docx",
+    "simulador": "05_Simulador.xlsx",
+    "infografico": "06_Infografico.png",
+    "fluxo": "07_Fluxo_Responsaveis.png",
+    "mapa": "08_Mapa_Rastreabilidade.png",
+    "plano": "10_Plano_de_Acao.xlsx",
+    "qualidade_pdf": "11_Controle_de_Qualidade.pdf",
+    "bundle": "Reforma_Tributaria_360_Entrega.zip"
+  },
+  "marcadores_chat": [],
+  "revisoes": {
+    "chat_equivalencia": {"status":"PENDENTE","evidencia":""},
+    "tecnico_equivalencia": {"status":"PENDENTE","evidencia":""},
+    "infografico_ptbr": {"status":"PENDENTE","evidencia":""},
+    "fluxo_ptbr": {"status":"PENDENTE","evidencia":""},
+    "mapa_ptbr": {"status":"PENDENTE","evidencia":""},
+    "planilhas": {"status":"PENDENTE","evidencia":""},
+    "calculos_fontes": {"status":"PENDENTE","evidencia":""},
+    "privacidade": {"status":"PENDENTE","evidencia":""},
+    "acoes_junta": {"status":"PENDENTE","evidencia":""}
+  }
+}

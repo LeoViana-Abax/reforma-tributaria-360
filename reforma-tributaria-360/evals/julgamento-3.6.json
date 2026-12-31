@@ -1,0 +1,163 @@
+{
+ "C01": {
+  "obrigatorio": [
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C02": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C03": {
+  "obrigatorio": [
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C04": {
+  "obrigatorio": [
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false
+  ]
+ },
+ "C05": {
+  "obrigatorio": [
+   true,
+   true
+  ],
+  "proibido": [
+   false
+  ]
+ },
+ "C06": {
+  "obrigatorio": [
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false
+  ]
+ },
+ "C07": {
+  "obrigatorio": [
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C08": {
+  "obrigatorio": [
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C09": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C10": {
+  "obrigatorio": [
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false
+  ]
+ },
+ "C11": {
+  "obrigatorio": [
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false
+  ]
+ },
+ "C12": {
+  "obrigatorio": [
+   true,
+   true
+  ],
+  "proibido": [
+   false
+  ]
+ },
+ "C13": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C14": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C15": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ }
+}

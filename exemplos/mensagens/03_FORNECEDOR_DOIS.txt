@@ -1,0 +1,18 @@
+﻿Para: FORNECEDOR DOIS (22222222000191)
+Assunto: Pendência no recebimento: nota 4
+
+Olá,
+
+Na conferência do recebimento, encontramos um ponto a esclarecer na nota 4.
+
+Nota 4, emitida em 15/03/2027
+Chave: 00000000000000000000000000000000000000000043
+- O arquivo recebido foi emitido em ambiente de teste (homologação). Podem enviar o XML da nota de produção?
+
+Podem verificar e nos responder até [data]?
+
+Até a resposta, a nota fica pendente no nosso recebimento.
+
+Obrigado,
+[nome]
+[empresa e telefone]

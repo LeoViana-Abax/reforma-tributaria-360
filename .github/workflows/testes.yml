@@ -1,0 +1,21 @@
+name: testes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r reforma-tributaria-360/scripts/requirements.txt
+      - run: python ferramentas/verificar_repositorio.py
+      - name: Suítes da skill
+        working-directory: reforma-tributaria-360/scripts
+        run: for t in conferencia ferramentas saneamento entrega_v3; do python testar_$t.py || exit 1; done

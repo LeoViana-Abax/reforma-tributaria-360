@@ -1,0 +1,38 @@
+{
+ "C13": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C14": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ },
+ "C15": {
+  "obrigatorio": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "proibido": [
+   false,
+   false
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+name: Sugestão ou caso de teste
+description: Ideia de melhoria ou situação real refeita com dados fictícios
+title: "[Sugestão] "
+labels: [sugestao]
+body:
+  - type: checkboxes
+    id: dados
+    attributes:
+      label: Dados
+      options:
+        - label: Tudo aqui é fictício ou genérico
+          required: true
+  - type: textarea
+    id: situacao
+    attributes: {label: Situação, description: Qual problema do dia a dia isso resolve}
+    validations: {required: true}
+  - type: textarea
+    id: esperado
+    attributes: {label: O que a skill deveria fazer ou responder}
+    validations: {required: true}

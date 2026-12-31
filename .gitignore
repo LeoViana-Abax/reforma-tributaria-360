@@ -1,0 +1,16 @@
+# Notas reais nunca entram. Só os exemplos fictícios são liberados.
+*.xml
+!reforma-tributaria-360/assets/caso-demonstrativo/*.xml
+*.xlsx
+!exemplos/**/*.xlsx
+*.zip
+!exemplos/lote/lote-ficticio.zip
+*.pfx
+*.p12
+*.pem
+.env*
+__pycache__/
+*.pyc
+.venv/
+~$*
+/saida/

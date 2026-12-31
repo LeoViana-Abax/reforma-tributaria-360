@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CASO TOTALMENTE FICTICIO. Recorte didatico, incompleto de proposito: nao valida no XSD e nao pode ser transmitido. -->
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe versao="4.00" Id="FICTICIO-1">
+    <ide><mod>55</mod><nNF>1</nNF><dhEmi>2027-03-15T10:00:00-03:00</dhEmi><tpAmb>2</tpAmb><finNFe>1</finNFe></ide>
+    <emit><xNome>FORNECEDOR FICTICIO</xNome></emit>
+    <dest><xNome>COMPRADOR FICTICIO</xNome></dest>
+    <det nItem="1">
+      <prod><cProd>FICTICIO-1</cProd><cEAN>SEM GTIN</cEAN><xProd>PRODUTO A</xProd><NCM>00000000</NCM><CFOP>5102</CFOP><uCom>UN</uCom><qCom>1.0000</qCom><vUnCom>1000.00</vUnCom><vProd>1000.00</vProd></prod>
+      <imposto><IBSCBS><CST>000</CST><cClassTrib>000001</cClassTrib><gIBSCBS><vBC>1000.00</vBC><gIBSUF><pIBSUF>0.0500</pIBSUF><vIBSUF>0.50</vIBSUF></gIBSUF><gIBSMun><pIBSMun>0.0500</pIBSMun><vIBSMun>0.50</vIBSMun></gIBSMun><vIBS>1.00</vIBS><gCBS><pCBS>10.4000</pCBS><vCBS>104.00</vCBS></gCBS></gIBSCBS></IBSCBS></imposto>
+    </det>
+    <det nItem="2">
+      <prod><cProd>FICTICIO-2</cProd><cEAN>SEM GTIN</cEAN><xProd>PRODUTO B</xProd><NCM>00000000</NCM><CFOP>5102</CFOP><uCom>UN</uCom><qCom>1.0000</qCom><vUnCom>500.00</vUnCom><vProd>500.00</vProd></prod>
+      <imposto><IBSCBS><CST>200</CST><cClassTrib>200999</cClassTrib><gIBSCBS><vBC>500.00</vBC><gIBSUF><pIBSUF>0.0500</pIBSUF><gRed><pRedAliq>60.0000</pRedAliq><pAliqEfet>0.0200</pAliqEfet></gRed><vIBSUF>0.10</vIBSUF></gIBSUF><gIBSMun><pIBSMun>0.0500</pIBSMun><gRed><pRedAliq>60.0000</pRedAliq><pAliqEfet>0.0200</pAliqEfet></gRed><vIBSMun>0.10</vIBSMun></gIBSMun><vIBS>0.20</vIBS><gCBS><pCBS>10.4000</pCBS><gRed><pRedAliq>60.0000</pRedAliq><pAliqEfet>4.1600</pAliqEfet></gRed><vCBS>20.80</vCBS></gCBS></gIBSCBS></IBSCBS></imposto>
+    </det>
+    <det nItem="3">
+      <prod><cProd>FICTICIO-3</cProd><cEAN>SEM GTIN</cEAN><xProd>PRODUTO C</xProd><NCM>00000000</NCM><CFOP>5102</CFOP><uCom>UN</uCom><qCom>1.0000</qCom><vUnCom>800.00</vUnCom><vProd>800.00</vProd></prod>
+      <imposto><IBSCBS><CST>510</CST><cClassTrib>510999</cClassTrib><gIBSCBS><vBC>800.00</vBC><gIBSUF><pIBSUF>0.0500</pIBSUF><gDif><pDif>100.0000</pDif><vDif>0.40</vDif></gDif><vIBSUF>0.00</vIBSUF></gIBSUF><gIBSMun><pIBSMun>0.0500</pIBSMun><gDif><pDif>100.0000</pDif><vDif>0.40</vDif></gDif><vIBSMun>0.00</vIBSMun></gIBSMun><vIBS>0.00</vIBS><gCBS><pCBS>10.4000</pCBS><gDif><pDif>100.0000</pDif><vDif>83.20</vDif></gDif><vCBS>0.00</vCBS></gCBS></gIBSCBS></IBSCBS></imposto>
+    </det>
+    <total><IBSCBSTot><vBCIBSCBS>2300.00</vBCIBSCBS><gIBS><gIBSUF><vIBSUF>0.60</vIBSUF></gIBSUF><gIBSMun><vIBSMun>0.60</vIBSMun></gIBSMun><vIBS>1.20</vIBS></gIBS><gCBS><vCBS>124.80</vCBS></gCBS></IBSCBSTot></total>
+  </infNFe>
+</NFe>

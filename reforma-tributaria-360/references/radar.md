@@ -1,0 +1,10 @@
+# Radar semanal — manutenção por evidências
+
+Este é o procedimento para cada execução recorrente (a agendadora da conta é externa à skill). A própria skill não roda em segundo plano, não modifica sua cópia automaticamente e não garante cobertura de todos atos públicos. A análise real sempre verifica novamente fontes relevantes.
+
+1. Definir janela desde último boletim verificado (se indisponível: últimos 7 dias e avisar); usar fuso America/Sao_Paulo no Brasil. Registrar início/fim/consulta.
+2. Consultar Planalto, DOU, RFB, CGIBS, Fazenda, CONFAZ, portais oficiais DF-e (NF-e, CT-e, NFS-e, SVRS e específicos), órgãos estaduais/municipais relevantes, STF/STJ quando pertinente; consultar documentação/release oficial TOTVS e SAP para impactos técnicos (não como fonte de vigência legal). Verificar tabelas oficiais de CST/cClassTrib, XSD, APIs, notas técnicas, eventos e datas HML/PRD.
+3. Comparar com estado anterior: documento/versão, URL, publicação, vigência/ambiente, conteúdo alterado e impacto. Não inferir que data recente do crawler significa publicação nova. Abrir ato subjacente a comunicado e verificar retificações. Se não conseguir acesso, marcar “fonte não verificada”, não “sem mudança”.
+4. Classificar confirmado vigente, futuro, alteração/revogação, proposta, orientação, decisão judicial com escopo, NT HML/PRD, versão ERP; indicar impacto por documento/operação/regime e ERP. Priorizar prazo/risco, sugerir ação e responsável. Se não houver mudança confirmada, indicar cobertura e lacunas.
+5. Emitir boletim independente, com tabela “mudança | fonte oficial e data | anterior x atual | entrada em vigor | impacto fiscal/processo/ERP | ação/teste | prioridade | incerteza”. Destacar alertas urgentes e testes de regressão. Não publicar automaticamente documento do cliente nem atualizar produção.
+6. Recomendar alterações à Skill apenas se fluxo/referência se tornou inadequado; não congelar datas/taxas. Toda atualização da skill exige edição controlada, teste e revisão. Cada usuário que instalar a distribuição pode agendar o próprio Radar (se disponível); agenda não é transferida pelo ZIP.
