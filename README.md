@@ -1,8 +1,8 @@
-# Reforma Tributária 360° (beta)
+# Reforma Tributária 360°
 
 Skill gratuita para o Claude que ajuda a entender e aplicar o IBS, a CBS e o Imposto Seletivo. Responde dúvidas com fonte e data, confere notas em XML e orienta a preparação do ERP.
 
-> **Versão beta.** Os testes foram feitos com notas fictícias e avaliados por IA. Ainda não há validação de fiscalista nem teste em ERP real. Apoia a análise; quem decide é o responsável fiscal da empresa.
+> **Apoio ao Fiscal.** Auxilia o Fiscal na conferência e não substitui a análise final do especialista. Veja [como ela foi testada](reforma-tributaria-360/references/avaliacao.md).
 
 ## O que ela faz
 - **Responde dúvidas** sobre vigência, alíquota, crédito e classificação, separando o que é norma, hipótese e pendência.
@@ -24,8 +24,9 @@ Skill gratuita para o Claude que ajuda a entender e aplicar o IBS, a CBS e o Imp
 
 ## Como instalar
 1. Baixe o arquivo `reforma-tributaria-360-vX.Y.zip` na página [Releases](https://github.com/LeoViana-Abax/reforma-tributaria-360/releases).
-2. No Claude, abra **Customize > Skills**, clique em **+**, escolha criar uma skill e depois enviar o zip. A execução de código precisa estar ativada em Settings > Capabilities. Os nomes dos menus podem variar; veja a [ajuda oficial](https://support.claude.com/en/articles/12512180-use-skills-in-claude). No Claude Code, extraia a pasta em `~/.claude/skills/`.
-3. Pergunte, por exemplo: *"A CBS começa a ser cobrada quando?"* ou envie um XML e peça *"Confira esta nota"*.
+2. No Claude, ative a execução de código e criação de arquivos em **Configurações > Recursos** (Settings > Capabilities).
+3. No menu **Plugins**, clique em **Add > Upload plugin** e envie o zip, sem extrair. Se o seu menu mostrar **Customize**, o caminho é Skills > + > Create skill > Upload a skill. Os nomes podem variar; veja a [ajuda oficial](https://support.claude.com/en/articles/12512180-use-skills-in-claude). No Claude Code, extraia a pasta em `~/.claude/skills/`.
+4. Pergunte, por exemplo: *"A CBS começa a ser cobrada quando?"* ou envie um XML e peça *"Confira esta nota"*.
 
 Dê preferência ao zip de **Releases**. O botão "Code > Download ZIP" traz o repositório inteiro, não a skill pronta.
 
